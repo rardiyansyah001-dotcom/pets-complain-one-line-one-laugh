@@ -6,7 +6,7 @@ entry.txt inside the output directory named by MAKEFUN_OUTPUT_DIR.
 """
 import os
 
-LINE = "You close the bathroom door like I haven't seen you eat cereal over the sink at 2 a.m."
+LINE = "You slam the bathroom door like I haven't seen you eat cereal over the sink at 2 a.m."
 
 def main():
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
