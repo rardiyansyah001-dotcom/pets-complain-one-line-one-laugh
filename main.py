@@ -1,20 +1,29 @@
 #!/usr/bin/env python3
-"""Pets Complain: One Line, One Laugh — v2 (clean-room rebuild).
+"""Pets Complain: One Line, One Laugh (v3 clean-room rebuild).
 
-Writes exactly one line — a cat's complaint about its human — to
-entry.txt inside the output directory named by MAKEFUN_OUTPUT_DIR.
+Writes a single one-line complaint in a dog's voice to
+$MAKEFUN_OUTPUT_DIR/entry.txt. One line, 1-140 chars, UTF-8,
+trailing newline. Only chmods the file it creates.
 """
+
 import os
+import sys
 
-LINE = "You slam the bathroom door like I haven't seen you eat cereal over the sink at 2 a.m."
+LINE = "You spent six months teaching me the doorbell means a visitor, and now you act personally betrayed every single time I believe you."
 
-def main():
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+
+def main() -> int:
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR")
+    if not out_dir:
+        print("MAKEFUN_OUTPUT_DIR is not set", file=sys.stderr)
+        return 1
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
     with open(path, "w", encoding="utf-8", newline="\n") as f:
         f.write(LINE + "\n")
     os.chmod(path, 0o644)
+    return 0
+
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())
